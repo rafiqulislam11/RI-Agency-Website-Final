@@ -6,13 +6,18 @@
 <title>RI Creative Agency — স্কিল ট্রেনিং ও অ্যাডমিশন পোর্টাল</title>
 <meta name="description" id="metaDesc" content="Office Application, Basic ও Advanced Graphic Design, NSDA GDF Level-3 (bKash ও Nagad ভর্তি) এবং Level-3 সম্পন্নকারীদের জন্য ফ্রি Level-4 প্রস্তুতি।">
 <meta name="theme-color" content="#10233f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RI Creative">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="RI Creative Agency — 5-Course Training &amp; Admission Portal">
 <meta property="og:description" content="Office Application, Basic &amp; Advanced Graphic Design, NSDA GDF Level-3 via bKash, plus FREE Level-4 prep for Level-3 graduates.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RI Creative Agency — 5-Course Training &amp; Admission Portal">
 <meta name="twitter:description" content="Office Application, Basic &amp; Advanced Graphic Design, NSDA Level-3 &amp; FREE Level-4 prep.">
-<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJSSSBDcmVhdGl2ZSBBZ2VuY3kiPjxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjIyIiBmaWxsPSIjMTAyMzNmIi8+PHBhdGggZD0iTTE5IDc3VjMwaDE3YTE0IDE0IDAgMCAxIDAgMjhIMTltMTggMCAxNyAxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNNzIgMTMgODQgMzggNzggNTBINjZMNjAgMzhaIiBmaWxsPSIjZmZjMjFjIi8+PHBhdGggZD0iTTcyIDE1djE5IiBzdHJva2U9IiMxMDIzM2YiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGNpcmNsZSBjeD0iNzIiIGN5PSIzNyIgcj0iNCIgZmlsbD0iIzEwMjMzZiIvPjxyZWN0IHg9IjY2IiB5PSI1NCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjI4IiByeD0iMyIgZmlsbD0iI2U1MzMzZiIvPjwvc3ZnPg==">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -281,6 +286,7 @@ section{padding:80px 0;position:relative}
 .strip-soc[data-social="instagram"]{background:linear-gradient(135deg,#f58529 0%,#dd2a7b 52%,#8134af 100%)}
 .strip-soc[data-social="linkedin"]{background:#0a66c2}
 .strip-soc[data-social="behance"]{background:#1769ff}
+.strip-soc[data-social="github"]{background:#181717}
 .strip-soc:hover{transform:translateY(-1px) scale(1.1);filter:brightness(1.07);color:#fff!important;border-color:rgba(255,255,255,.85)}
 
 /* Header */
@@ -2142,6 +2148,68 @@ section{padding:80px 0;position:relative}
 .modal-help-row a{color:var(--green);font-weight:700;text-decoration:none}
 .modal-help-row a:hover{text-decoration:underline}
 
+/* ---------- MOBILE APP (PWA): BOTTOM NAV BAR, INSTALL BANNER & SAFE AREAS ---------- */
+.app-bottom-nav{display:none}
+.pwa-banner{
+  position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:95;
+  background:rgba(10,25,49,.94);color:#f8fafc;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(56,189,248,.34);border-radius:16px;
+  padding:10px 12px;display:flex;align-items:center;gap:10px;
+  box-shadow:0 16px 36px rgba(7,20,40,.34);
+  max-width:460px;margin:0 auto;
+}
+.pwa-banner.hidden{display:none}
+.pwa-banner img{width:38px;height:38px;border-radius:10px;flex:none}
+.pwa-banner-txt{min-width:0;flex:1;line-height:1.25}
+.pwa-banner-txt strong{display:block;font-size:13px;color:#fff}
+.pwa-banner-txt small{display:block;font-size:11px;color:#b8d4f4}
+.pwa-banner-close{
+  width:24px;height:24px;border-radius:50%;border:0;
+  background:rgba(255,255,255,.14);color:#fff;font-size:13px;
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+}
+@media(min-width:681px){
+  .pwa-banner{bottom:20px;left:20px;right:auto;margin:0}
+}
+@media(max-width:680px){
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .fab-stack{bottom:calc(78px + env(safe-area-inset-bottom));right:12px;gap:8px}
+  .footer-bottom{padding-bottom:24px}
+  .toast-wrap{bottom:calc(78px + env(safe-area-inset-bottom))}
+  .app-bottom-nav{
+    display:grid;grid-template-columns:repeat(5,1fr);align-items:center;
+    position:fixed;left:0;right:0;bottom:0;z-index:98;
+    height:calc(62px + env(safe-area-inset-bottom));
+    padding:4px 6px calc(4px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(16px) saturate(160%);
+    -webkit-backdrop-filter:blur(16px) saturate(160%);
+    border-top:1px solid rgba(37,99,235,.18);
+    box-shadow:0 -8px 26px rgba(14,32,58,.10);
+  }
+  .app-tab{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    border:0;background:transparent;color:var(--muted);text-decoration:none;
+    font-size:10.5px;font-weight:700;padding:4px 2px;border-radius:10px;
+    min-height:46px;line-height:1.1;-webkit-tap-highlight-color:transparent;
+    transition:color .18s var(--ease),background .18s var(--ease),transform .15s var(--ease);
+  }
+  .app-tab svg{width:20px;height:20px;display:block}
+  .app-tab.active{color:var(--accent);background:var(--accent-soft)}
+  .app-tab:active{transform:scale(.94)}
+  .app-tab.app-tab-cta{
+    background:linear-gradient(135deg,var(--highlight) 0%,var(--highlight-d) 100%);
+    color:#fff;border-radius:14px;margin:-14px 4px 2px;min-height:52px;
+    box-shadow:0 8px 18px rgba(229,51,51,.36),0 0 0 3px rgba(255,255,255,.94);
+  }
+  .app-tab.app-tab-cta.active,.app-tab.app-tab-cta:hover{color:#fff;background:linear-gradient(135deg,#ef4444 0%,#b91c1c 100%)}
+}
+@media(display-mode:standalone){
+  .top-strip{display:none!important}
+  .site-header{padding-top:env(safe-area-inset-top)}
+}
+
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
@@ -2185,6 +2253,9 @@ section{padding:80px 0;position:relative}
         </a>
         <a class="strip-soc" href="#" data-social="behance" title="Behance" aria-label="Behance">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 11.4c.74-.4 1.2-1.08 1.2-2.02 0-1.92-1.45-2.68-3.42-2.68H2v10.6h5.52c2.16 0 3.78-1.04 3.78-3.12 0-1.26-.6-2.32-1.7-2.78zM4.34 8.56h2.64c.88 0 1.5.32 1.5 1.14 0 .78-.54 1.16-1.38 1.16H4.34V8.56zm2.88 6.88H4.34v-2.72h2.9c1 0 1.66.4 1.66 1.38 0 .98-.68 1.34-1.68 1.34zM19.86 7.52h-4.42v1.34h4.42V7.52zM17.78 9.9c-2.38 0-3.98 1.74-3.98 4.02 0 2.42 1.54 3.92 4.06 3.92 1.84 0 3.12-.84 3.68-2.46h-2.04c-.26.62-.86 1.02-1.6 1.02-1.06 0-1.78-.66-1.84-1.82H21.7c.18-2.68-1.32-4.68-3.92-4.68zm-1.7 3.16c.14-.98.78-1.56 1.68-1.56.92 0 1.52.56 1.62 1.56h-3.3z"/></svg>
+        </a>
+        <a class="strip-soc" href="#" data-social="github" title="GitHub Portfolio" aria-label="GitHub Portfolio">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
         </a>
       </span>
       <button type="button" class="strip-close" id="stripCloseBtn" aria-label="নোটিশ বন্ধ করুন">×</button>
@@ -2240,6 +2311,7 @@ section{padding:80px 0;position:relative}
   <a href="#faq"><span><span class="bn">প্রশ্নোত্তর</span><span class="en">FAQ</span></span><span>→</span></a>
   <a href="#dashboard" class="auth-in hidden"><span><span class="bn">আমার পোর্টাল</span><span class="en">My Portal</span></span><span>→</span></a>
   <div class="drawer-bottom">
+    <button class="btn btn-sm btn-yellow hidden" id="drawerInstallBtn" type="button">📲 <span class="bn">অ্যাপ ইনস্টল করুন</span><span class="en">Install App</span></button>
     <button class="btn btn-accent auth-out" data-open="regModal" type="button"><span class="bn">ভর্তি হন</span><span class="en">Enroll now</span></button>
     <button class="btn btn-dark-ghost auth-out" data-open="loginModal" type="button"><span class="bn">লগইন</span><span class="en">Login</span></button>
     <button class="btn btn-dark-ghost auth-in hidden" id="drawerLogoutBtn" type="button"><span class="bn">লগআউট</span><span class="en">Log out</span></button>
@@ -3235,6 +3307,41 @@ section{padding:80px 0;position:relative}
   </div>
 </footer>
 
+<!-- NATIVE MOBILE APP BOTTOM NAVIGATION (<=680px) -->
+<nav class="app-bottom-nav" id="appBottomNav" aria-label="Mobile app navigation">
+  <a class="app-tab active" href="#home" data-app-tab="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
+    <span><span class="bn">হোম</span><span class="en">Home</span></span>
+  </a>
+  <a class="app-tab" href="#courses" data-app-tab="courses">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span><span class="bn">কোর্স</span><span class="en">Courses</span></span>
+  </a>
+  <button class="app-tab app-tab-cta" type="button" data-open="regModal" aria-label="Enroll now">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    <span><span class="bn">ভর্তি</span><span class="en">Enroll</span></span>
+  </button>
+  <a class="app-tab" href="#projects" data-app-tab="projects">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span><span class="bn">প্রজেক্ট</span><span class="en">Work</span></span>
+  </a>
+  <button class="app-tab" type="button" id="appPortalTab" data-app-tab="dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+    <span><span class="bn">পোর্টাল</span><span class="en">Portal</span></span>
+  </button>
+</nav>
+
+<!-- INSTALL MOBILE APP BANNER (auto-shown when installable / iOS Safari) -->
+<div class="pwa-banner hidden" id="pwaBanner" role="dialog" aria-label="Install RI Creative app">
+  <img src="./icons/icon-192.png" alt="RI Creative App">
+  <div class="pwa-banner-txt">
+    <strong><span class="bn">মোবাইল অ্যাপ হিসেবে ব্যবহার করুন</span><span class="en">Install RI Creative App</span></strong>
+    <small><span class="bn">হোম স্ক্রিন থেকে দ্রুত ও ফুল-স্ক্রিনে ওপেন করুন</span><span class="en">Launch full-screen right from your home screen</span></small>
+  </div>
+  <button type="button" class="btn btn-sm btn-yellow" id="pwaInstallBtn"><span class="bn">ইনস্টল</span><span class="en">Install</span></button>
+  <button type="button" class="pwa-banner-close" id="pwaBannerClose" aria-label="বন্ধ করুন">×</button>
+</div>
+
 <!-- FLOATING ACTIONS -->
 <div class="fab-stack">
   <button type="button" class="to-top" id="toTop" aria-label="উপরে যান">
@@ -3647,7 +3754,8 @@ section{padding:80px 0;position:relative}
     youtube: "",
     instagram: "",
     linkedin: "",
-    behance: ""
+    behance: "",
+    github: "https://github.com/rafiqulislam11"
   };
 
   /* ---------- CONFIG: bKash & Nagad Payment Details (single source of truth) ---------- */
@@ -7812,6 +7920,89 @@ section{padding:80px 0;position:relative}
       openModal("verifyModal");
     } catch {}
   }
+
+  /* ---------- PWA: SERVICE WORKER, INSTALL PROMPT, OFFLINE & MOBILE APP NAV ---------- */
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  let deferredPrompt = null;
+  const pwaBanner = $("pwaBanner");
+  const drawerInstallBtn = $("drawerInstallBtn");
+  const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const isIosSafari = () => /iphone|ipad|ipod/i.test(navigator.userAgent) && /safari/i.test(navigator.userAgent) && !/crios|fxios|edgios/i.test(navigator.userAgent);
+  const pwaDismissed = () => { try { return sessionStorage.getItem("ri_pwa_dismissed") === "1"; } catch { return false; } };
+
+  async function triggerAppInstall() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      try {
+        const res = await deferredPrompt.userChoice;
+        if (res && res.outcome === "accepted") {
+          pwaBanner.classList.add("hidden");
+          drawerInstallBtn.classList.add("hidden");
+        }
+      } catch {}
+      deferredPrompt = null;
+      return;
+    }
+    if (isIosSafari()) {
+      toast(tr("iPhone-এ ইনস্টল করতে নিচের Share বাটনে ট্যাপ করে 'Add to Home Screen' সিলেক্ট করুন।", "On iPhone: tap Share and choose 'Add to Home Screen'."), "info");
+    } else {
+      toast(tr("ব্রাউজার মেনু (⋮) থেকে 'Install app' বা 'Add to Home screen' সিলেক্ট করুন।", "Open your browser menu and tap 'Install app' or 'Add to Home screen'."), "info");
+    }
+  }
+
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (!isStandalone()) {
+      drawerInstallBtn.classList.remove("hidden");
+      if (!pwaDismissed()) pwaBanner.classList.remove("hidden");
+    }
+  });
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    pwaBanner.classList.add("hidden");
+    drawerInstallBtn.classList.add("hidden");
+    toast(tr("RI Creative অ্যাপ সফলভাবে ইনস্টল হয়েছে!", "RI Creative app installed successfully!"), "ok");
+  });
+  if (isIosSafari() && !isStandalone()) {
+    drawerInstallBtn.classList.remove("hidden");
+    if (!pwaDismissed()) pwaBanner.classList.remove("hidden");
+  }
+  $("pwaInstallBtn").addEventListener("click", triggerAppInstall);
+  drawerInstallBtn.addEventListener("click", triggerAppInstall);
+  $("pwaBannerClose").addEventListener("click", () => {
+    pwaBanner.classList.add("hidden");
+    try { sessionStorage.setItem("ri_pwa_dismissed", "1"); } catch {}
+  });
+
+  window.addEventListener("offline", () => toast(tr("আপনি অফলাইনে আছেন — সেভ করা পেজ কাজ করবে।", "You are offline — cached pages remain available."), "warn"));
+  window.addEventListener("online", () => toast(tr("ইন্টারনেট পুনরায় চালু হয়েছে!", "You are back online!"), "ok"));
+
+  // Mobile Bottom App Bar: Portal action & active-tab sync
+  $("appPortalTab").addEventListener("click", () => {
+    if (activeProfile) {
+      $("dashboard").scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      openModal("loginModal");
+    }
+  });
+  const appTabs = document.querySelectorAll("[data-app-tab]");
+  const syncAppTab = () => {
+    const pos = window.scrollY + 180;
+    let activeKey = "home";
+    ["courses", "projects", "dashboard"].forEach(id => {
+      const el = $(id);
+      if (el && !el.classList.contains("hidden") && el.offsetTop <= pos) activeKey = id;
+    });
+    appTabs.forEach(t => t.classList.toggle("active", t.dataset.appTab === activeKey));
+  };
+  window.addEventListener("scroll", syncAppTab, { passive: true });
+  syncAppTab();
 
   /* ---------- BOOT ---------- */
   const savedLang = safeGet(STORAGE_KEYS.lang, "bn");
