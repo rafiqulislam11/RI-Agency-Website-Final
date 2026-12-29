@@ -1,5 +1,5 @@
 /* RI Creative Agency — Offline-Ready Service Worker */
-const CACHE_NAME = "ri-creative-pwa-v3";
+const CACHE_NAME = "ri-creative-pwa-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -11,6 +11,7 @@ const APP_SHELL = [
   "./assets/course-photoshop-16x9.jpg",
   "./assets/course-illustrator-16x9.jpg",
   "./assets/course-level4-16x9.jpg",
+  "./assets/instructor-pass-2x3.jpg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png"
