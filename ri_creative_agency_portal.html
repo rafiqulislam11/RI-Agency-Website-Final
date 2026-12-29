@@ -32,7 +32,9 @@
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJSSSBDcmVhdGl2ZSBBZ2VuY3kiPjxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjIyIiBmaWxsPSIjMTAyMzNmIi8+PHBhdGggZD0iTTE5IDc3VjMwaDE3YTE0IDE0IDAgMCAxIDAgMjhIMTltMTggMCAxNyAxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNNzIgMTMgODQgMzggNzggNTBINjZMNjAgMzhaIiBmaWxsPSIjZmZjMjFjIi8+PHBhdGggZD0iTTcyIDE1djE5IiBzdHJva2U9IiMxMDIzM2YiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGNpcmNsZSBjeD0iNzIiIGN5PSIzNyIgcj0iNCIgZmlsbD0iIzEwMjMzZiIvPjxyZWN0IHg9IjY2IiB5PSI1NCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjI4IiByeD0iMyIgZmlsbD0iI2U1MzMzZiIvPjwvc3ZnPg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Cinzel:wght@600;700&family=Great+Vibes&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="./founder-portrait-opt.jpg">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
 <style>
 :root{
   --navy:#0e203a;
@@ -2210,6 +2212,12 @@ section{padding:80px 0;position:relative}
   .site-header{padding-top:env(safe-area-inset-top)}
 }
 
+/* ---------- PERFORMANCE: SKIP OFF-SCREEN PAINT FOR BELOW-THE-FOLD SECTIONS ---------- */
+#courses,#projects,#join,#mentor,#faq,.cta-sec,.footer{
+  content-visibility:auto;
+  contain-intrinsic-size:auto 580px;
+}
+
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
@@ -2357,7 +2365,7 @@ section{padding:80px 0;position:relative}
         <div class="stat"><b><span class="bn">L-4 ফ্রি</span><span class="en">L-4 Free</span></b><span><span class="bn">L-3 গ্রাজুয়েটদের</span><span class="en">For L-3 grads</span></span></div>
       </div>
       <a class="hero-founder-pill" href="#mentor">
-        <img src="./Colorful%20Circular%20Nature%20Profile%20Portrait.jpeg" alt="Rafiqul Islam" class="hero-founder-thumb" id="heroFounderThumb">
+        <img src="./founder-portrait-opt.jpg" alt="Rafiqul Islam" width="28" height="28" decoding="async" fetchpriority="high" class="hero-founder-thumb" id="heroFounderThumb">
         <span>
           <span class="bn">মেন্টর: Rafiqul Islam</span><span class="en">Mentor: Rafiqul Islam</span>
           <small><span class="bn">প্রতিষ্ঠাতা, RI Creative Agency</span><span class="en">Founder, RI Creative Agency</span></small>
@@ -2911,7 +2919,7 @@ section{padding:80px 0;position:relative}
 
       <div class="live-scene-wrap">
         <div class="live-scene-stage">
-          <img src="./ri_classroom_cartoon.jpg" alt="RI Creative Agency live online graphic design class cartoon illustration" class="live-scene-img" id="cartoonHeroImg" loading="lazy">
+          <img src="./ri-classroom-opt.jpg" alt="RI Creative Agency live online graphic design class cartoon illustration" width="1080" height="608" class="live-scene-img" id="cartoonHeroImg" loading="lazy" decoding="async">
           <!-- Real-time 60fps Animated Overlays -->
           <span class="lc-bulb-aura" aria-hidden="true"></span>
           <span class="lc-spark lc-sp1" aria-hidden="true">✦</span>
@@ -3136,11 +3144,12 @@ section{padding:80px 0;position:relative}
         <div class="mentor-halo" aria-hidden="true"></div>
         <div class="mentor-photo-wrap">
           <img
-            src="./Colorful%20Circular%20Nature%20Profile%20Portrait.jpeg"
+            src="./founder-portrait-opt.jpg"
             alt="Rafiqul Islam — Founder & Lead Design Mentor at RI Creative Agency"
+            width="220"
+            height="220"
             class="mentor-photo"
             id="mentorPhoto"
-            loading="lazy"
           >
           <div class="mentor-fallback hidden" id="mentorFallback" aria-hidden="true">RI</div>
         </div>
@@ -3333,7 +3342,7 @@ section{padding:80px 0;position:relative}
 
 <!-- INSTALL MOBILE APP BANNER (auto-shown when installable / iOS Safari) -->
 <div class="pwa-banner hidden" id="pwaBanner" role="dialog" aria-label="Install RI Creative app">
-  <img src="./icons/icon-192.png" alt="RI Creative App">
+  <img src="./icons/icon-192.png" alt="RI Creative App" width="38" height="38" loading="lazy" decoding="async">
   <div class="pwa-banner-txt">
     <strong><span class="bn">মোবাইল অ্যাপ হিসেবে ব্যবহার করুন</span><span class="en">Install RI Creative App</span></strong>
     <small><span class="bn">হোম স্ক্রিন থেকে দ্রুত ও ফুল-স্ক্রিনে ওপেন করুন</span><span class="en">Launch full-screen right from your home screen</span></small>
@@ -3739,7 +3748,7 @@ section{padding:80px 0;position:relative}
   </div>
 </div>
 
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<!-- Supabase SDK is lazy-loaded only when SUPABASE_URL & SUPABASE_ANON_KEY are configured -->
 <script>
 (() => {
   "use strict";
@@ -5359,7 +5368,13 @@ section{padding:80px 0;position:relative}
     const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (y / maxScroll) * 100)) : 0;
     scrollProg.style.width = pct.toFixed(1) + "%";
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
+  let scrollRaf = false;
+  const onScrollTick = () => {
+    if (scrollRaf) return;
+    scrollRaf = true;
+    requestAnimationFrame(() => { onScroll(); scrollRaf = false; });
+  };
+  window.addEventListener("scroll", onScrollTick, { passive: true });
   onScroll();
   toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
@@ -5997,7 +6012,7 @@ section{padding:80px 0;position:relative}
       dashNotice.className = "dash-notice ok";
       dashNotice.innerHTML = `
         <div class="dash-live-media">
-          <img src="./ri_classroom_cartoon.jpg" alt="RI Creative Agency live online class preview" loading="lazy">
+          <img src="./ri-classroom-opt.jpg" alt="RI Creative Agency live online class preview" width="1080" height="608" loading="lazy" decoding="async">
           <span class="dash-live-pill"><i></i>${t("লাইভ ক্লাস", "LIVE CLASS")}</span>
           <span class="dash-live-tag">Ps · Ai · L4</span>
         </div>
@@ -6337,7 +6352,15 @@ section{padding:80px 0;position:relative}
       transform: s => s.toUpperCase()
     }
   };
+  let certFontsRequested = false;
   async function ensureCertFonts(styleKey) {
+    if (!certFontsRequested) {
+      certFontsRequested = true;
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;1,700&display=swap";
+      document.head.appendChild(link);
+    }
     if (!document.fonts) return;
     const spec = CERT_NAME_FONTS[styleKey] || CERT_NAME_FONTS.serif;
     try {
@@ -7821,7 +7844,23 @@ section{padding:80px 0;position:relative}
   /* ---------- RESTORE SESSION ON LOAD ---------- */
   let sessionRestoreDone = false;
   let authListenerBound = false;
+  let supabaseLoadPromise = null;
+  function ensureSupabaseLoaded() {
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY || window.supabase) return Promise.resolve();
+    if (!supabaseLoadPromise) {
+      supabaseLoadPromise = new Promise(resolve => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";
+        s.async = true;
+        s.onload = resolve;
+        s.onerror = resolve;
+        document.head.appendChild(s);
+      });
+    }
+    return supabaseLoadPromise;
+  }
   async function restoreSession() {
+    await ensureSupabaseLoaded();
     initSupabaseClient();
     if (sessionRestoreDone) return;
     if (isDemoMode) {
@@ -8001,7 +8040,12 @@ section{padding:80px 0;position:relative}
     });
     appTabs.forEach(t => t.classList.toggle("active", t.dataset.appTab === activeKey));
   };
-  window.addEventListener("scroll", syncAppTab, { passive: true });
+  let appTabRaf = false;
+  window.addEventListener("scroll", () => {
+    if (appTabRaf) return;
+    appTabRaf = true;
+    requestAnimationFrame(() => { syncAppTab(); appTabRaf = false; });
+  }, { passive: true });
   syncAppTab();
 
   /* ---------- BOOT ---------- */

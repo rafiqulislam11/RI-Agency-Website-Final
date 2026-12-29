@@ -1,12 +1,12 @@
 /* RI Creative Agency — Offline-Ready Service Worker */
-const CACHE_NAME = "ri-creative-pwa-v1";
+const CACHE_NAME = "ri-creative-pwa-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./ri_creative_agency_portal.html",
   "./manifest.webmanifest",
-  "./ri_classroom_cartoon.jpg",
-  "./Colorful%20Circular%20Nature%20Profile%20Portrait.jpeg",
+  "./founder-portrait-opt.jpg",
+  "./ri-classroom-opt.jpg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png"
