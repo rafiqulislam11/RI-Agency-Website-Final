@@ -1,12 +1,16 @@
 /* RI Creative Agency — Offline-Ready Service Worker */
-const CACHE_NAME = "ri-creative-pwa-v2";
+const CACHE_NAME = "ri-creative-pwa-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./ri_creative_agency_portal.html",
   "./manifest.webmanifest",
-  "./founder-portrait-opt.jpg",
-  "./ri-classroom-opt.jpg",
+  "./assets/founder-studio.jpg",
+  "./assets/hero-student-4x3.jpg",
+  "./assets/live-classroom-16x9.jpg",
+  "./assets/course-photoshop-16x9.jpg",
+  "./assets/course-illustrator-16x9.jpg",
+  "./assets/course-level4-16x9.jpg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png"

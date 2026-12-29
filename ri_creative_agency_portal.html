@@ -32,7 +32,8 @@
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJSSSBDcmVhdGl2ZSBBZ2VuY3kiPjxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjIyIiBmaWxsPSIjMTAyMzNmIi8+PHBhdGggZD0iTTE5IDc3VjMwaDE3YTE0IDE0IDAgMCAxIDAgMjhIMTltMTggMCAxNyAxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNNzIgMTMgODQgMzggNzggNTBINjZMNjAgMzhaIiBmaWxsPSIjZmZjMjFjIi8+PHBhdGggZD0iTTcyIDE1djE5IiBzdHJva2U9IiMxMDIzM2YiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGNpcmNsZSBjeD0iNzIiIGN5PSIzNyIgcj0iNCIgZmlsbD0iIzEwMjMzZiIvPjxyZWN0IHg9IjY2IiB5PSI1NCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjI4IiByeD0iMyIgZmlsbD0iI2U1MzMzZiIvPjwvc3ZnPg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="./founder-portrait-opt.jpg">
+<link rel="preload" as="image" href="./assets/founder-studio.jpg">
+<link rel="preload" as="image" href="./assets/hero-student-4x3.jpg">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
 <style>
@@ -459,10 +460,11 @@ section{padding:80px 0;position:relative}
 .studio-window{
   background:linear-gradient(160deg,#081d3d 0%,#0b2854 55%,#071936 100%);
   border-radius:20px;overflow:hidden;
-  border:1px solid rgba(56,189,248,.34);
-  box-shadow:0 30px 65px rgba(14,32,58,.24),0 0 0 5px rgba(56,189,248,.16),inset 0 1px 0 rgba(255,255,255,.16);
+  border:1.5px solid color-mix(in srgb,var(--art-b,#38bdf8) 55%,transparent);
+  box-shadow:0 30px 65px rgba(14,32,58,.24),0 0 0 5px color-mix(in srgb,var(--art-b,#38bdf8) 20%,transparent),inset 0 1px 0 rgba(255,255,255,.16);
   color:#dce8fa;position:relative;
   --art-a:#2563eb;--art-b:#38bdf8;
+  transition:border-color .35s var(--ease),box-shadow .35s var(--ease);
 }
 .studio-bar{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -482,8 +484,31 @@ section{padding:80px 0;position:relative}
 }
 .studio-zoom{font-variant-numeric:tabular-nums;color:#ffc21c;font-weight:700}
 .studio-canvas{
-  position:relative;padding:0;
+  position:relative;padding:0;aspect-ratio:4/3;overflow:hidden;
   background:#0a1931;
+}
+.studio-canvas .studio-hero-img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  animation:lcArtMotion 9s ease-in-out infinite;
+}
+.studio-tint{
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(circle at 82% 20%,color-mix(in srgb,var(--art-b,#38bdf8) 28%,transparent) 0%,transparent 52%),
+             linear-gradient(180deg,transparent 74%,color-mix(in srgb,var(--art-a,#2563eb) 34%,transparent) 100%);
+  mix-blend-mode:screen;transition:background .35s var(--ease);
+}
+.studio-live-pill{
+  position:absolute;top:12px;left:12px;z-index:3;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 11px;border-radius:999px;
+  background:rgba(8,22,46,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  color:#fff;border:1px solid color-mix(in srgb,var(--art-b,#38bdf8) 48%,rgba(255,255,255,.22));
+  font-family:var(--font-head);font-size:10.5px;font-weight:800;letter-spacing:.04em;
+  box-shadow:0 8px 18px rgba(7,20,40,.32);
+}
+.studio-live-pill i{
+  width:7px;height:7px;border-radius:50%;background:var(--highlight);display:block;
+  animation:lcLiveBlink 1.3s ease-in-out infinite;
 }
 .studio-canvas svg{width:100%;height:auto;display:block;border-radius:0}
 .art-glow{transition:fill .4s var(--ease),stroke .4s var(--ease)}
@@ -652,8 +677,8 @@ section{padding:80px 0;position:relative}
 .track::-webkit-scrollbar{display:none}
 .slide{
   flex:0 0 100%;scroll-snap-align:start;min-height:285px;
-  display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:24px;
-  padding:42px 48px 54px;color:var(--white);position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:28px;
+  padding:38px 46px 52px;color:var(--white);position:relative;overflow:hidden;
 }
 .slide::before{
   content:"";position:absolute;inset:0;pointer-events:none;
@@ -671,7 +696,13 @@ section{padding:80px 0;position:relative}
 }
 .slide h2{color:var(--white);font-size:clamp(28px,4.2vw,46px);font-weight:800;margin-bottom:10px}
 .slide p{font-size:17px;color:rgba(255,255,255,.9);max-width:520px;margin-bottom:22px}
-.slide-visual{position:relative;z-index:1;display:flex;justify-content:center}
+.slide-visual{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;width:100%}
+.slide-visual .slide-img{
+  width:100%;max-width:410px;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;flex:none;
+  border-radius:14px;border:1.5px solid rgba(255,255,255,.28);
+  box-shadow:0 18px 34px rgba(0,0,0,.36);
+  animation:demoBob 5s ease-in-out infinite;
+}
 .slide-visual svg{width:100%;max-width:250px;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.3))}
 .slider-nav{
   display:flex;justify-content:center;align-items:center;gap:8px;
@@ -725,8 +756,9 @@ section{padding:80px 0;position:relative}
   transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s;
 }
 .card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
-.thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--navy-deep)}
-.thumb svg{width:100%;height:100%;display:block;transition:transform .45s var(--ease)}
+.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--navy-deep)}
+.thumb svg,.thumb img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s var(--ease)}
+.card:hover .thumb img{transform:scale(1.04)}
 .card:hover .thumb svg{transform:scale(1.04)}
 .tag-free{
   position:absolute;top:14px;right:14px;
@@ -747,7 +779,9 @@ section{padding:80px 0;position:relative}
 .chip-bg{background:rgba(107,33,168,.12);color:#7e22ce;border-color:rgba(126,34,206,.35)}
 .chip-ag{background:rgba(194,65,12,.12);color:#c2410c;border-color:rgba(194,65,12,.35)}
 .chip-l3{background:rgba(180,83,9,.14);color:#a16207;border-color:rgba(161,98,7,.35)}
-.card-body{padding:22px;display:flex;flex-direction:column;gap:12px}
+.card-badge-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:-2px}
+.card .course-chip,.card .tag-free{position:static;box-shadow:none}
+.card-body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:12px}
 .card-title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .card-body h3{font-size:21px;font-weight:800}
 .card-sub{font-size:13px;color:var(--accent);font-weight:700;margin-top:2px}
@@ -1273,8 +1307,17 @@ section{padding:80px 0;position:relative}
   transition:transform .24s var(--ease),box-shadow .24s var(--ease),border-color .24s;
 }
 .proj-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
-.proj-art{aspect-ratio:16/10;overflow:hidden;position:relative;background:var(--navy-deep)}
-.proj-art svg{width:100%;height:100%;display:block;transition:transform .4s var(--ease)}
+.proj-art{aspect-ratio:16/9;overflow:hidden;position:relative;background:var(--navy-deep)}
+.proj-art svg,.proj-art img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .4s var(--ease)}
+.proj-card:hover .proj-art img{transform:scale(1.04)}
+.proj-preview-art img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.adm-thumb{
+  aspect-ratio:16/9;border-radius:12px;overflow:hidden;
+  border:1px solid var(--line);background:var(--navy-deep);
+}
+.adm-card.is-free .adm-thumb{border-color:rgba(52,211,153,.35)}
+.adm-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s var(--ease)}
+.adm-card:hover .adm-thumb img{transform:scale(1.04)}
 .proj-card:hover .proj-art svg{transform:scale(1.04)}
 .proj-tag{
   position:absolute;bottom:10px;left:12px;
@@ -1914,13 +1957,14 @@ section{padding:80px 0;position:relative}
 
 /* Silky diagonal light sheen gliding across demo artwork cards */
 .studio-canvas{position:relative;overflow:hidden}
-.studio-canvas::after,.thumb::after,.proj-art::after{
+.studio-canvas::after,.thumb::after,.proj-art::after,.adm-thumb::after,.dash-live-media::after{
   content:"";position:absolute;inset:0;width:45%;pointer-events:none;
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);
   transform:translateX(-140%) skewX(-22deg);
   animation:demoSheen 7.5s ease-in-out infinite;
   z-index:2;
 }
+.adm-thumb,.dash-live-media{position:relative;overflow:hidden}
 .studio-canvas::after{animation-duration:8s}
 .card:nth-child(2) .thumb::after{animation-delay:-2.5s}
 .card:nth-child(3) .thumb::after{animation-delay:-5s}
@@ -1929,8 +1973,81 @@ section{padding:80px 0;position:relative}
 .proj-card:nth-child(4) .proj-art::after{animation-delay:-3.9s}
 .proj-card:nth-child(5) .proj-art::after{animation-delay:-5.2s}
 .proj-card:nth-child(6) .proj-art::after{animation-delay:-6.5s}
+.adm-card:nth-child(2) .adm-thumb::after{animation-delay:-1.5s}
+.adm-card:nth-child(3) .adm-thumb::after{animation-delay:-3s}
+.adm-card:nth-child(4) .adm-thumb::after{animation-delay:-4.5s}
+.adm-card:nth-child(5) .adm-thumb::after{animation-delay:-6s}
+.dash-live-media::after{animation-duration:9s;animation-delay:-2s}
 
-.adm-card.is-free .adm-ribbon{animation:demoGlowRibbon 3s ease-in-out infinite}
+/* ---------- 60FPS CINEMATIC KEN BURNS & HERO GLOW ANIMATIONS (0 KB EXTRA) ---------- */
+@keyframes kbHero{
+  0%{transform:scale(1) translate3d(0,0,0)}
+  50%{transform:scale(1.045) translate3d(-0.9%,-0.6%,0)}
+  100%{transform:scale(1) translate3d(0,0,0)}
+}
+@keyframes kbSlowA{
+  0%{transform:scale(1.01) translate3d(0,0,0)}
+  50%{transform:scale(1.06) translate3d(-1.1%,-0.7%,0)}
+  100%{transform:scale(1.01) translate3d(0,0,0)}
+}
+@keyframes kbSlowB{
+  0%{transform:scale(1.02) translate3d(-0.6%,0,0)}
+  50%{transform:scale(1.065) translate3d(0.9%,-0.8%,0)}
+  100%{transform:scale(1.02) translate3d(-0.6%,0,0)}
+}
+@keyframes heroOrbGlow{
+  0%,100%{transform:translate(-50%,-50%) scale(.86);opacity:.32}
+  50%{transform:translate(-50%,-50%) scale(1.22);opacity:.72}
+}
+@keyframes heroSparkTwinkle{
+  0%,100%{transform:scale(.62) rotate(0deg);opacity:.34}
+  50%{transform:scale(1.25) rotate(24deg);opacity:1}
+}
+.hero-right{perspective:1000px}
+.studio-window{transform-style:preserve-3d;will-change:transform}
+.studio-canvas .studio-hero-img{animation:kbHero 11s ease-in-out infinite;will-change:transform}
+.hs-glow{
+  position:absolute;border-radius:50%;pointer-events:none;z-index:2;
+  filter:blur(12px);animation:heroOrbGlow 3.6s ease-in-out infinite;
+}
+.hs-glow-ps{left:34%;top:20%;width:16%;aspect-ratio:1;background:radial-gradient(circle,rgba(56,189,248,.68),transparent 70%)}
+.hs-glow-ai{left:48%;top:15%;width:16%;aspect-ratio:1;background:radial-gradient(circle,rgba(255,154,0,.62),transparent 70%);animation-delay:-1.7s}
+.hs-glow-lamp{left:22%;top:42%;width:18%;aspect-ratio:1;background:radial-gradient(circle,rgba(255,214,102,.46),transparent 70%);animation-delay:-0.9s}
+.hs-spark{
+  position:absolute;z-index:3;pointer-events:none;font-size:13px;line-height:1;
+  color:#ffe066;text-shadow:0 0 10px rgba(255,194,28,.9);
+  animation:heroSparkTwinkle 2.8s ease-in-out infinite;
+}
+.hs-sp1{left:59%;top:13%;font-size:14px}
+.hs-sp2{left:18%;top:29%;color:#7dd3fc;text-shadow:0 0 10px rgba(56,189,248,.9);animation-delay:-1.1s}
+.hs-sp3{left:85%;top:31%;font-size:11px;animation-delay:-2s}
+
+.slide-visual .slide-img{animation:demoBob 5.2s ease-in-out infinite,kbSlowA 13s ease-in-out infinite;will-change:transform}
+.slide:nth-child(2) .slide-visual .slide-img{animation-delay:-1.6s,-4s}
+.slide:nth-child(3) .slide-visual .slide-img{animation-delay:-3.2s,-8s}
+
+.card .thumb img{animation:kbSlowA 14s ease-in-out infinite;will-change:transform}
+.card:nth-child(2) .thumb img{animation-name:kbSlowB;animation-duration:15.5s;animation-delay:-3s}
+.card:nth-child(3) .thumb img{animation-duration:13.5s;animation-delay:-6s}
+.card:hover .thumb img{animation-play-state:paused;transform:scale(1.065)}
+
+.proj-card .proj-art img{animation:kbSlowB 14.5s ease-in-out infinite;will-change:transform}
+.proj-card:nth-child(2) .proj-art img{animation-name:kbSlowA;animation-delay:-2.5s}
+.proj-card:nth-child(3) .proj-art img{animation-delay:-5s}
+.proj-card:nth-child(4) .proj-art img{animation-name:kbSlowA;animation-delay:-7.5s}
+.proj-card:hover .proj-art img{animation-play-state:paused;transform:scale(1.065)}
+
+.adm-card .adm-thumb img{animation:kbSlowA 15s ease-in-out infinite;will-change:transform}
+.adm-card:nth-child(2) .adm-thumb img{animation-name:kbSlowB;animation-delay:-2s}
+.adm-card:nth-child(3) .adm-thumb img{animation-delay:-4.5s}
+.adm-card:nth-child(4) .adm-thumb img{animation-name:kbSlowB;animation-delay:-7s}
+.adm-card:nth-child(5) .adm-thumb img{animation-delay:-9.5s}
+.adm-card:hover .adm-thumb img{animation-play-state:paused;transform:scale(1.065)}
+
+.dash-live-media img{animation:kbSlowA 14s ease-in-out infinite;will-change:transform}
+.dash-live-media:hover img{animation-play-state:paused;transform:scale(1.05)}
+.mentor-photo{transition:transform .45s var(--ease)}
+.mentor-photo-wrap:hover .mentor-photo{transform:scale(1.045)}
 
 .adm-card.is-free .adm-ribbon{animation:demoGlowRibbon 3s ease-in-out infinite}
 
@@ -2365,7 +2482,7 @@ section{padding:80px 0;position:relative}
         <div class="stat"><b><span class="bn">L-4 ফ্রি</span><span class="en">L-4 Free</span></b><span><span class="bn">L-3 গ্রাজুয়েটদের</span><span class="en">For L-3 grads</span></span></div>
       </div>
       <a class="hero-founder-pill" href="#mentor">
-        <img src="./founder-portrait-opt.jpg" alt="Rafiqul Islam" width="28" height="28" decoding="async" fetchpriority="high" class="hero-founder-thumb" id="heroFounderThumb">
+        <img src="./assets/founder-studio.jpg" alt="Rafiqul Islam" width="28" height="28" decoding="async" fetchpriority="high" class="hero-founder-thumb" id="heroFounderThumb">
         <span>
           <span class="bn">মেন্টর: Rafiqul Islam</span><span class="en">Mentor: Rafiqul Islam</span>
           <small><span class="bn">প্রতিষ্ঠাতা, RI Creative Agency</span><span class="en">Founder, RI Creative Agency</span></small>
@@ -2383,328 +2500,15 @@ section{padding:80px 0;position:relative}
           <span class="studio-zoom">LIVE</span>
         </div>
         <div class="studio-canvas">
-          <svg viewBox="0 0 560 350" role="img" aria-label="Animated cartoon computer student designing on a desktop studio monitor">
-            <defs>
-              <linearGradient id="stWall" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#081a36"/>
-                <stop offset="55%" stop-color="#0e2a55"/>
-                <stop offset="100%" stop-color="#071731"/>
-              </linearGradient>
-              <linearGradient id="stDesk" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#2c3e58"/>
-                <stop offset="28%" stop-color="#1d2c42"/>
-                <stop offset="100%" stop-color="#101b2d"/>
-              </linearGradient>
-              <linearGradient id="stScreen" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#0c1c35"/>
-                <stop offset="100%" stop-color="#162d50"/>
-              </linearGradient>
-              <linearGradient id="stLampCone" x1="0.5" y1="0" x2="0.4" y2="1">
-                <stop offset="0%" stop-color="#ffc21c" stop-opacity=".32"/>
-                <stop offset="100%" stop-color="#ffc21c" stop-opacity="0"/>
-              </linearGradient>
-              <linearGradient id="stHoodie" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#2d6df6"/>
-                <stop offset="58%" stop-color="#1d4ed8"/>
-                <stop offset="100%" stop-color="#173899"/>
-              </linearGradient>
-              <linearGradient id="stHoodieDark" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#1e40af"/>
-                <stop offset="100%" stop-color="#0f255f"/>
-              </linearGradient>
-              <linearGradient id="stSkin" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#e4aa80"/>
-                <stop offset="100%" stop-color="#cf8d60"/>
-              </linearGradient>
-              <linearGradient id="stHair" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#1b263b"/>
-                <stop offset="100%" stop-color="#0d1424"/>
-              </linearGradient>
-              <linearGradient id="stCup" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="100%" stop-color="#dbeafe"/>
-              </linearGradient>
-              <linearGradient id="stChair" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#263852"/>
-                <stop offset="100%" stop-color="#111c2e"/>
-              </linearGradient>
-              <filter id="stHaloBlur" x="-60%" y="-60%" width="220%" height="220%">
-                <feGaussianBlur stdDeviation="28"/>
-              </filter>
-              <filter id="stSoftShadow" x="-20%" y="-20%" width="140%" height="145%">
-                <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".42"/>
-              </filter>
-              <pattern id="stWallGrid" width="28" height="28" patternUnits="userSpaceOnUse">
-                <path d="M28 0H0V28" fill="none" stroke="rgba(125,211,252,.055)" stroke-width=".8"/>
-              </pattern>
-            </defs>
-
-            <!-- Studio Wall Backdrop + Subtle Architectural Grid -->
-            <rect width="560" height="350" fill="url(#stWall)"/>
-            <rect width="560" height="270" fill="url(#stWallGrid)"/>
-
-            <!-- Soft Recessed Studio Wall Window Glow (top-left depth) -->
-            <rect x="24" y="18" width="134" height="106" rx="14" fill="rgba(56,189,248,.05)" stroke="rgba(125,211,252,.11)" stroke-width="1"/>
-            <line x1="91" y1="18" x2="91" y2="124" stroke="rgba(125,211,252,.08)" stroke-width="1"/>
-            <line x1="24" y1="71" x2="158" y2="71" stroke="rgba(125,211,252,.08)" stroke-width="1"/>
-
-            <!-- Floating Studio Wall Shelf with Design Books -->
-            <rect x="28" y="114" width="118" height="8" rx="4" fill="#1b3052" stroke="rgba(125,211,252,.16)" stroke-width=".8"/>
-            <rect x="40" y="84" width="12" height="30" rx="2.5" fill="#e53333"/>
-            <rect x="54" y="90" width="11" height="24" rx="2.5" fill="#ffc21c"/>
-            <rect x="67" y="80" width="13" height="34" rx="2.5" fill="#38bdf8"/>
-            <rect x="83" y="88" width="10" height="26" rx="2" fill="#94a3b8" transform="rotate(-10 88 101)"/>
-            <!-- Tiny trailing plant on shelf -->
-            <rect x="112" y="98" width="18" height="16" rx="4" fill="#e2e8f0"/>
-            <path d="M121 98 C113 88, 108 82, 114 78 C118 82, 121 90, 121 98 Z" fill="#10b981"/>
-            <path d="M121 98 C128 86, 134 84, 130 78 C125 81, 122 88, 121 98 Z" fill="#34d399"/>
-
-            <!-- Dynamic Ambient Backlight Halo behind Monitor (Palette Reactive!) -->
-            <circle cx="364" cy="160" r="118" fill="#38bdf8" opacity=".24" filter="url(#stHaloBlur)" class="art-glow d-breathe d-d1" id="artHalo"/>
-
-            <!-- Warm Architect Desk Lamp + Light Cone (Right Side) -->
-            <polygon points="484,78 408,266 558,266" fill="url(#stLampCone)" class="d-breathe d-d2"/>
-            <g stroke="#64748b" stroke-width="4" stroke-linecap="round" fill="none">
-              <path d="M538 264 L548 164 L504 82"/>
-            </g>
-            <circle cx="548" cy="164" r="5" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
-            <path d="M466 86 C474 64, 504 58, 514 76 L466 86 Z" fill="#334155" stroke="#64748b" stroke-width="1.2"/>
-            <ellipse cx="489" cy="83" rx="16" ry="5" fill="#ffe066" opacity=".92" transform="rotate(-12 489 83)"/>
-
-            <!-- Soft Floating Decorative UI Card Silhouettes Behind Monitor -->
-            <g opacity=".22" class="d-bob-alt">
-              <rect x="190" y="96" width="54" height="36" rx="8" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1"/>
-              <circle cx="206" cy="112" r="7" fill="#38bdf8"/>
-              <rect x="218" y="107" width="18" height="4" rx="2" fill="#e2e8f0"/>
-              <rect x="218" y="114" width="13" height="3" rx="1.5" fill="#93c5fd"/>
-            </g>
-
-            <!-- Studio Desk Surface + Palette-Reactive Back LED Strip -->
-            <rect x="0" y="266" width="560" height="84" fill="url(#stDesk)"/>
-            <rect x="0" y="266" width="560" height="3" fill="#38bdf8" opacity=".68" class="stu-led"/>
-            <rect x="0" y="269" width="560" height="8" fill="rgba(0,0,0,.22)"/>
-
-            <!-- Contact Shadows on Desk -->
-            <ellipse cx="364" cy="276" rx="60" ry="7" fill="rgba(0,0,0,.42)"/>
-            <ellipse cx="246" cy="285" rx="66" ry="8" fill="rgba(0,0,0,.38)"/>
-            <ellipse cx="366" cy="296" rx="54" ry="7" fill="rgba(0,0,0,.32)"/>
-            <ellipse cx="484" cy="279" rx="24" ry="5" fill="rgba(0,0,0,.38)"/>
-
-            <!-- Ultrawide Desktop Studio Monitor (Center-Right) -->
-            <g filter="url(#stSoftShadow)">
-              <!-- Stand neck & base -->
-              <path d="M352 238 L376 238 L382 272 L346 272 Z" fill="#475569"/>
-              <ellipse cx="364" cy="274" rx="44" ry="6" fill="#64748b"/>
-              <ellipse cx="364" cy="272.5" rx="42" ry="4.5" fill="#94a3b8"/>
-              <!-- Monitor Outer Frame -->
-              <rect x="234" y="82" width="260" height="158" rx="13" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-              <!-- Chin subtle camera/power dot -->
-              <circle cx="364" cy="87" r="1.7" fill="#38bdf8"/>
-              <circle cx="478" cy="233.5" r="2" fill="#22c55e" class="d-pulse"/>
-            </g>
-
-            <!-- Inner Monitor Display Canvas -->
-            <rect x="244" y="92" width="240" height="136" rx="6" fill="url(#stScreen)"/>
-            <!-- Tiny design app top bar -->
-            <rect x="244" y="92" width="240" height="15" rx="6" fill="rgba(255,255,255,.06)"/>
-            <rect x="244" y="101" width="240" height="6" fill="rgba(255,255,255,.06)"/>
-            <circle cx="253" cy="99.5" r="2.2" fill="#ff5f57"/>
-            <circle cx="261" cy="99.5" r="2.2" fill="#febc2e"/>
-            <circle cx="269" cy="99.5" r="2.2" fill="#28c840"/>
-            <!-- Mini tool rail inside monitor -->
-            <rect x="244" y="107" width="16" height="121" fill="rgba(0,0,0,.22)"/>
-            <rect x="248" y="114" width="8" height="8" rx="2" fill="#38bdf8" opacity=".85" class="stu-led"/>
-            <rect x="248" y="128" width="8" height="8" rx="2" fill="rgba(255,255,255,.22)"/>
-            <rect x="248" y="142" width="8" height="8" rx="4" fill="rgba(255,255,255,.22)"/>
-            <rect x="248" y="156" width="8" height="8" rx="2" fill="rgba(255,255,255,.16)"/>
-
-            <!-- Right mini layers sidebar inside monitor -->
-            <rect x="434" y="107" width="50" height="121" fill="rgba(0,0,0,.2)"/>
-            <rect x="440" y="116" width="38" height="10" rx="3" fill="rgba(56,189,248,.28)"/>
-            <rect x="440" y="131" width="38" height="10" rx="3" fill="rgba(255,255,255,.09)"/>
-            <rect x="440" y="146" width="30" height="10" rx="3" fill="rgba(255,255,255,.09)"/>
-            <rect x="440" y="168" width="16" height="16" rx="4" fill="#2563eb"/>
-            <rect x="460" y="168" width="16" height="16" rx="4" fill="#ffc21c"/>
-            <rect x="440" y="190" width="16" height="16" rx="4" fill="#e53333"/>
-            <rect x="460" y="190" width="16" height="16" rx="4" fill="#10b981"/>
-
-            <!-- Artboard Card Inside Monitor -->
-            <rect x="272" y="116" width="150" height="102" rx="7" fill="rgba(255,255,255,.96)"/>
-            <!-- Dynamic Brand Orb (Palette Reactive #artCircle!) -->
-            <circle cx="378" cy="154" r="28" fill="#2563eb" class="art-glow d-breathe" id="artCircle"/>
-            <circle cx="378" cy="154" r="19" fill="none" stroke="rgba(255,255,255,.48)" stroke-width="1" stroke-dasharray="3 2.5" class="d-spin"/>
-            <text x="378" y="160" text-anchor="middle" fill="#ffffff" font-family="Bricolage Grotesque,sans-serif" font-size="16" font-weight="800">RI</text>
-
-            <!-- Skeleton Title Bars + Dynamic Chip (#artChip!) -->
-            <rect x="284" y="130" width="54" height="9" rx="4.5" fill="#0e203a"/>
-            <rect x="284" y="145" width="42" height="5.5" rx="2.7" fill="#94a3b8"/>
-            <rect x="284" y="155" width="32" height="5.5" rx="2.7" fill="#cbd5e1"/>
-            <rect x="284" y="168" width="46" height="12" rx="6" fill="#38bdf8" class="art-glow" id="artChip"/>
-            <text x="307" y="176.3" text-anchor="middle" fill="#071428" font-family="Manrope,sans-serif" font-size="6.2" font-weight="800" letter-spacing=".04em">STUDIO</text>
-
-            <!-- Live Animated Bézier Curve on Monitor (#artBezier!) -->
-            <path d="M282 204 C308 182, 336 218, 366 194 S400 184, 412 198" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" class="art-glow" id="artBezier"/>
-            <path d="M282 204 C308 182, 336 218, 366 194 S400 184, 412 198" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="8 16" class="d-dash"/>
-            <circle cx="282" cy="204" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="1.4"/>
-            <rect x="362.5" y="190.5" width="6.5" height="6.5" rx="1" fill="#2563eb" stroke="#fff" stroke-width="1.2" class="d-pulse"/>
-            <circle cx="412" cy="198" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="1.4"/>
-
-            <!-- Animated Pointer Cursor Moving Across Monitor Screen -->
-            <g class="stu-cursor">
-              <path d="M312 194 L312 208 L316 204.5 L320.5 206.5 Z" fill="#ffc21c" stroke="#0e203a" stroke-width="1.1"/>
-            </g>
-
-            <!-- Subtle Diagonal Monitor Glass Reflection -->
-            <polygon points="244,92 318,92 268,228 244,228" fill="rgba(255,255,255,.045)"/>
-
-            <!-- Desk Props: Small Green Potted Plant (Left Edge) -->
-            <g>
-              <path d="M34 236 C20 220, 14 206, 22 198 C30 206, 36 222, 36 236 Z" fill="#059669"/>
-              <path d="M38 236 C32 212, 34 196, 42 192 C48 202, 46 220, 40 236 Z" fill="#10b981"/>
-              <path d="M42 236 C50 220, 62 212, 64 202 C54 202, 46 218, 42 236 Z" fill="#34d399"/>
-              <path d="M24 236 L56 236 L51 274 L29 274 Z" fill="#f1f5f9"/>
-              <rect x="21" y="232" width="38" height="7" rx="3" fill="#e2e8f0"/>
-              <rect x="28" y="251" width="24" height="5" rx="2.5" fill="#ffc21c" opacity=".9"/>
-            </g>
-
-            <!-- Desk Props: Ceramic Coffee Mug + Animated Rising Steam -->
-            <g>
-              <path d="M466 244 C462 236, 470 230, 466 222" fill="none" stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round" class="stu-steam"/>
-              <path d="M475 244 C471 235, 479 229, 475 220" fill="none" stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round" class="stu-steam s2"/>
-              <path d="M484 244 C480 236, 488 230, 484 222" fill="none" stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round" class="stu-steam s3"/>
-              <path d="M494 252 C504 252, 504 268, 494 268" fill="none" stroke="#cbd5e1" stroke-width="3.6" stroke-linecap="round"/>
-              <rect x="462" y="246" width="32" height="31" rx="6" fill="url(#stCup)"/>
-              <ellipse cx="478" cy="246" rx="16" ry="3.5" fill="#cbd5e1"/>
-              <ellipse cx="478" cy="246.5" rx="12" ry="2.2" fill="#6b3e26"/>
-              <rect x="462" y="259" width="32" height="5" fill="#e53333" opacity=".88"/>
-            </g>
-
-            <!-- Desk Props: Compact Wireless Keyboard -->
-            <polygon points="308,284 402,284 414,302 316,302" fill="#334155" stroke="#64748b" stroke-width="1"/>
-            <g fill="#94a3b8" opacity=".75">
-              <rect x="319" y="288" width="10" height="3" rx="1"/><rect x="332" y="288" width="10" height="3" rx="1"/><rect x="345" y="288" width="10" height="3" rx="1"/><rect x="358" y="288" width="10" height="3" rx="1"/><rect x="371" y="288" width="10" height="3" rx="1"/><rect x="384" y="288" width="12" height="3" rx="1"/>
-              <rect x="323" y="294" width="14" height="3" rx="1"/><rect x="340" y="294" width="34" height="3" rx="1"/><rect x="377" y="294" width="14" height="3" rx="1"/><rect x="394" y="294" width="12" height="3" rx="1"/>
-            </g>
-
-            <!-- Desk Props: Graphic Drawing Tablet (Under Student's Hand!) -->
-            <polygon points="184,270 288,270 300,295 194,295" fill="#0f172a" stroke="#475569" stroke-width="1.2"/>
-            <polygon points="196,274 278,274 287,291 204,291" fill="#1e293b"/>
-            <line x1="200" y1="272" x2="226" y2="272" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" class="stu-led-stroke"/>
-
-            <!-- Ergonomic Studio Chair Back (Behind Student, Grounded to Bottom!) -->
-            <path d="M58 190 C58 168, 76 162, 108 164 C132 166, 144 182, 140 220 L132 352 L60 352 Z" fill="url(#stChair)" stroke="#334155" stroke-width="1.5"/>
-            <path d="M74 186 C80 176, 114 176, 122 188" fill="none" stroke="rgba(125,211,252,.22)" stroke-width="2" stroke-linecap="round"/>
-
-            <!-- CARTOON COMPUTER STUDENT (Stylish Modern Flat-Editorial 3/4 View!) -->
-            <g>
-              <!-- Back Arm Reaching Keyboard -->
-              <path d="M168 228 C196 232, 218 250, 236 270 L220 278 C202 264, 180 250, 158 248 Z" fill="url(#stHoodieDark)"/>
-
-              <!-- Student Torso (Sapphire Oversized Hoodie, Grounded to Bottom Edge!) -->
-              <path d="M98 224 C104 200, 126 194, 156 198 C176 202, 190 218, 188 260 L185 352 L84 352 C82 296, 88 250, 98 224 Z" fill="url(#stHoodie)"/>
-              <!-- Hoodie fold shadow & kangaroo pocket seam -->
-              <path d="M112 222 C110 264, 114 310, 118 352 L84 352 C82 296, 89 250, 98 224 Z" fill="rgba(10,25,60,.26)"/>
-              <path d="M114 320 Q146 312 178 320" fill="none" stroke="rgba(15,37,95,.36)" stroke-width="2.2" stroke-linecap="round"/>
-              <!-- Subtle drawstrings & collar -->
-              <path d="M126 200 C138 214, 156 214, 166 200" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
-              <path d="M140 213 L138 246" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>
-              <path d="M154 213 L158 242" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>
-              <!-- Small clean RI chest badge on hoodie -->
-              <circle cx="164" cy="242" r="8" fill="#0e203a" stroke="#ffc21c" stroke-width="1.3"/>
-              <text x="164" y="245" text-anchor="middle" fill="#ffc21c" font-family="Bricolage Grotesque,sans-serif" font-size="6.8" font-weight="800">RI</text>
-
-              <!-- Foreground Shoulder & Forearm Resting on Desk -->
-              <path d="M104 232 C108 256, 134 274, 184 278 L218 282 L218 266 L176 260 C148 256, 136 244, 132 226 Z" fill="#2563eb"/>
-              <!-- Cuff highlight -->
-              <rect x="208" y="264" width="10" height="19" rx="4" fill="#1e3a8a" transform="rotate(6 213 273)"/>
-
-              <!-- Animated Drawing Hand Holding Stylus Pen Centered on Tablet! -->
-              <g class="stu-hand">
-                <ellipse cx="232" cy="276" rx="11" ry="7.5" fill="url(#stSkin)"/>
-                <!-- Sleek Digital Stylus Pen -->
-                <line x1="228" y1="278" x2="252" y2="256" stroke="#0f172a" stroke-width="4.2" stroke-linecap="round"/>
-                <line x1="228" y1="278" x2="252" y2="256" stroke="#ffc21c" stroke-width="1.4" stroke-dasharray="3 18" stroke-linecap="round"/>
-                <circle cx="227" cy="279" r="1.9" fill="#38bdf8" class="stu-led"/>
-                <!-- Subtle thumb -->
-                <ellipse cx="235" cy="271" rx="5" ry="3.2" fill="#e4aa80" transform="rotate(-18 235 271)"/>
-              </g>
-
-              <!-- Neck + White Studio Headphones Around Neck -->
-              <rect x="134" y="182" width="22" height="25" rx="9" fill="#c78358"/>
-              <path d="M126 199 C126 216, 166 216, 168 199" fill="none" stroke="#e2e8f0" stroke-width="5.2" stroke-linecap="round"/>
-              <ellipse cx="127" cy="202" rx="7" ry="10" fill="#1e293b" stroke="#e2e8f0" stroke-width="2.4"/>
-              <ellipse cx="166" cy="202" rx="7" ry="10" fill="#1e293b" stroke="#e2e8f0" stroke-width="2.4"/>
-              <ellipse cx="166" cy="202" rx="2.5" ry="5" fill="#38bdf8" class="stu-led"/>
-
-              <!-- Animated Student Head (Gentle Bob + Natural Eye Blink!) -->
-              <g class="stu-head">
-                <!-- Left Ear -->
-                <circle cx="116" cy="160" r="8" fill="#cf8d60"/>
-                <circle cx="117" cy="160" r="3.5" fill="#b46f46"/>
-
-                <!-- Clean Rounded Editorial Head Silhouette -->
-                <path d="M118 148 C118 122, 174 120, 176 150 C178 178, 162 192, 144 190 C124 188, 118 172, 118 148 Z" fill="url(#stSkin)"/>
-                <!-- Warm friendly cheek glow -->
-                <ellipse cx="165" cy="168" rx="6" ry="3.2" fill="#e06d62" opacity=".26"/>
-                <ellipse cx="137" cy="169" rx="5.5" ry="3" fill="#e06d62" opacity=".20"/>
-
-                <!-- Stylish Swept Hair Volume -->
-                <path d="M112 154 C110 124, 130 108, 158 112 C176 114, 186 128, 182 146 C176 134, 164 130, 150 132 C136 134, 128 142, 124 156 C120 156, 115 156, 112 154 Z" fill="url(#stHair)"/>
-                <!-- Top hair wave accent -->
-                <path d="M128 120 C142 114, 160 114, 170 122" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" opacity=".65"/>
-
-                <!-- Eyes (with Natural Blink!) -->
-                <g class="stu-eyes">
-                  <ellipse cx="148" cy="155" rx="2.8" ry="3.5" fill="#0f172a"/>
-                  <ellipse cx="169" cy="155" rx="2.6" ry="3.5" fill="#0f172a"/>
-                  <circle cx="149" cy="153.6" r="1" fill="#ffffff"/>
-                  <circle cx="170" cy="153.6" r="1" fill="#ffffff"/>
-                </g>
-
-                <!-- Minimalist Round Studio Glasses + Soft Monitor Glint -->
-                <g fill="rgba(56,189,248,.12)" stroke="#1e293b" stroke-width="2.1">
-                  <circle cx="147" cy="155" r="10.5"/>
-                  <circle cx="169" cy="155" r="9.5"/>
-                </g>
-                <line x1="157.5" y1="155" x2="159.5" y2="155" stroke="#1e293b" stroke-width="2"/>
-                <line x1="118" y1="156" x2="136.5" y2="155" stroke="#1e293b" stroke-width="1.9"/>
-                <path d="M142 149 L146 147" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
-                <path d="M164 149 L168 147" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
-
-                <!-- Subtle eyebrows + nose + friendly confident smile -->
-                <path d="M141 142 Q147 139.5 153 142" fill="none" stroke="#1b263b" stroke-width="2" stroke-linecap="round"/>
-                <path d="M163 142 Q169 139.5 174 142" fill="none" stroke="#1b263b" stroke-width="2" stroke-linecap="round"/>
-                <path d="M159 158 C161 163, 160 166, 157 167" fill="none" stroke="#b46f46" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M149 175 Q157 181 164 174" fill="none" stroke="#7c3f2c" stroke-width="2.1" stroke-linecap="round"/>
-              </g>
-            </g>
-
-            <!-- Top-Left Live Studio Badge -->
-            <g>
-              <rect x="16" y="16" width="96" height="22" rx="11" fill="rgba(10,25,49,.82)" stroke="rgba(125,211,252,.28)" stroke-width="1"/>
-              <circle cx="29" cy="27" r="3.6" fill="#e53333" class="d-pulse"/>
-              <text x="38" y="30" fill="#f8fafc" font-family="Manrope,sans-serif" font-size="8.2" font-weight="800" letter-spacing=".04em">LIVE STUDIO</text>
-            </g>
-
-            <!-- Floating Animated Tool Badges (Ps · Ai · L4) in Clean Open Sky Space -->
-            <g class="d-bob">
-              <rect x="176" y="24" width="38" height="38" rx="10" fill="#001e36" stroke="#31a8ff" stroke-width="2"/>
-              <text x="195" y="49" text-anchor="middle" fill="#31a8ff" font-family="Bricolage Grotesque,sans-serif" font-size="16" font-weight="800">Ps</text>
-            </g>
-            <g class="d-bob-alt d-d1">
-              <rect x="278" y="18" width="36" height="36" rx="10" fill="#330000" stroke="#ff9a00" stroke-width="2"/>
-              <text x="296" y="42" text-anchor="middle" fill="#ff9a00" font-family="Bricolage Grotesque,sans-serif" font-size="15" font-weight="800">Ai</text>
-            </g>
-            <g class="d-bob d-d2">
-              <rect x="394" y="24" width="36" height="36" rx="10" fill="#052e27" stroke="#34d399" stroke-width="2"/>
-              <text x="412" y="48" text-anchor="middle" fill="#34d399" font-family="Bricolage Grotesque,sans-serif" font-size="14" font-weight="800">L4</text>
-            </g>
-
-            <!-- Animated Golden & Cyan Sparkles -->
-            <path d="M238 42 l2.5 6.5 6.5 2.5 -6.5 2.5 -2.5 6.5 -2.5 -6.5 -6.5 -2.5 6.5 -2.5 Z" fill="#ffc21c" class="stu-spark"/>
-            <path d="M448 56 l2 4.8 4.8 2 -4.8 2 -2 4.8 -2 -4.8 -4.8 -2 4.8 -2 Z" fill="#38bdf8" class="stu-spark k2"/>
-            <path d="M84 148 l1.8 4.2 4.2 1.8 -4.2 1.8 -1.8 4.2 -1.8 -4.2 -4.2 -1.8 4.2 -1.8 Z" fill="#ffc21c" class="stu-spark k3"/>
-          </svg>
+          <img src="./assets/hero-student-4x3.jpg" alt="3D graphic design student working with Photoshop and Illustrator on desktop monitor" width="960" height="720" class="studio-hero-img" decoding="async" fetchpriority="high">
+          <span class="studio-tint" aria-hidden="true"></span>
+          <span class="hs-glow hs-glow-ps" aria-hidden="true"></span>
+          <span class="hs-glow hs-glow-ai" aria-hidden="true"></span>
+          <span class="hs-glow hs-glow-lamp" aria-hidden="true"></span>
+          <span class="hs-spark hs-sp1" aria-hidden="true">✦</span>
+          <span class="hs-spark hs-sp2" aria-hidden="true">✦</span>
+          <span class="hs-spark hs-sp3" aria-hidden="true">✦</span>
+          <span class="studio-live-pill"><i></i><span class="bn">লাইভ স্টুডিও</span><span class="en">LIVE STUDIO</span></span>
         </div>
 
         <div class="studio-controls">
@@ -2768,22 +2572,7 @@ section{padding:80px 0;position:relative}
           <a class="btn btn-yellow btn-sm" href="#courses" data-jump-course="adobe-photoshop"><span class="bn">সিলেবাস দেখুন</span><span class="en">View syllabus</span></a>
         </div>
         <div class="slide-visual" aria-hidden="true">
-          <svg viewBox="0 0 280 190">
-            <rect x="14" y="12" width="252" height="166" rx="20" fill="rgba(7,22,46,.52)" stroke="rgba(49,168,255,.55)" stroke-width="2"/>
-            <circle cx="222" cy="48" r="46" fill="#31a8ff" opacity=".16" class="d-breathe"/>
-            <rect x="34" y="30" width="90" height="90" rx="18" fill="#001e36" stroke="#31a8ff" stroke-width="3.5"/>
-            <text x="79" y="92" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="46" fill="#31a8ff">Ps</text>
-            <rect x="140" y="34" width="104" height="22" rx="7" fill="rgba(49,168,255,.22)" stroke="#31a8ff"/>
-            <circle cx="154" cy="45" r="4" fill="#ffc21c" class="d-pulse"/>
-            <rect x="166" y="41" width="64" height="8" rx="4" fill="#fff" opacity=".9"/>
-            <rect x="140" y="66" width="84" height="10" rx="5" fill="#93c5fd" opacity=".75"/>
-            <rect x="140" y="86" width="104" height="36" rx="9" fill="rgba(0,30,54,.72)" stroke="rgba(255,255,255,.18)"/>
-            <path d="M150 114 C170 106, 192 94, 232 92" fill="none" stroke="#31a8ff" stroke-width="3" stroke-linecap="round"/>
-            <path d="M150 114 C170 106, 192 94, 232 92" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="9 16" class="d-dash"/>
-            <rect x="34" y="136" width="210" height="24" rx="12" fill="rgba(255,255,255,.09)"/>
-            <circle cx="52" cy="148" r="5" fill="#ffc21c"/><circle cx="70" cy="148" r="5" fill="#31a8ff"/><circle cx="88" cy="148" r="5" fill="#e53333"/>
-            <rect x="108" y="144" width="120" height="8" rx="4" fill="rgba(255,255,255,.55)"/>
-          </svg>
+          <img class="slide-img" src="./assets/course-photoshop-16x9.jpg" alt="Adobe Photoshop portrait retouching workspace" width="960" height="540" decoding="async">
         </div>
       </div>
       <!-- Slide 2 -->
@@ -2795,19 +2584,7 @@ section{padding:80px 0;position:relative}
           <a class="btn btn-yellow btn-sm" href="#courses" data-jump-course="adobe-illustrator"><span class="bn">সিলেবাস দেখুন</span><span class="en">View syllabus</span></a>
         </div>
         <div class="slide-visual" aria-hidden="true">
-          <svg viewBox="0 0 280 190">
-            <rect x="14" y="12" width="252" height="166" rx="20" fill="rgba(9,20,52,.58)" stroke="rgba(255,154,0,.55)" stroke-width="2"/>
-            <circle cx="212" cy="60" r="44" fill="none" stroke="rgba(255,255,255,.26)" stroke-dasharray="4 4" class="d-spin"/>
-            <rect x="34" y="30" width="90" height="90" rx="18" fill="#330000" stroke="#ff9a00" stroke-width="3.5"/>
-            <text x="79" y="92" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="46" fill="#ff9a00">Ai</text>
-            <path d="M144 108 C164 38, 214 38, 238 108" fill="none" stroke="#ffc21c" stroke-width="4" stroke-linecap="round"/>
-            <path d="M144 108 C164 38, 214 38, 238 108" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="10 18" class="d-dash"/>
-            <line x1="158" y1="54" x2="224" y2="54" stroke="#ff9a00" stroke-width="1.5" stroke-dasharray="3 3"/>
-            <circle cx="144" cy="108" r="5" fill="#fff"/><circle cx="238" cy="108" r="5" fill="#fff"/>
-            <rect x="185" y="48" width="12" height="12" rx="2" fill="#ff9a00" stroke="#fff" stroke-width="2" class="d-pulse"/>
-            <rect x="34" y="136" width="210" height="24" rx="12" fill="rgba(255,255,255,.09)"/>
-            <text x="139" y="152" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="11" font-weight="800" fill="#ffe082">VECTOR · LOGO · BRAND KIT</text>
-          </svg>
+          <img class="slide-img" src="./assets/course-illustrator-16x9.jpg" alt="Adobe Illustrator vector logo design workspace" width="960" height="540" loading="lazy" decoding="async">
         </div>
       </div>
       <!-- Slide 3 -->
@@ -2819,19 +2596,7 @@ section{padding:80px 0;position:relative}
           <a class="btn btn-yellow btn-sm" href="#courses" data-jump-course="nsda-gdf-level-4"><span class="bn">সিলেবাস দেখুন</span><span class="en">View syllabus</span></a>
         </div>
         <div class="slide-visual" aria-hidden="true">
-          <svg viewBox="0 0 280 190">
-            <rect x="14" y="12" width="252" height="166" rx="20" fill="rgba(5,36,32,.56)" stroke="rgba(52,211,153,.55)" stroke-width="2"/>
-            <rect x="34" y="30" width="90" height="90" rx="18" fill="#052e27" stroke="#34d399" stroke-width="3.5"/>
-            <text x="79" y="90" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="42" fill="#34d399">L4</text>
-            <circle cx="152" cy="46" r="9" fill="#34d399" class="d-pulse"/><path d="m148 46 3 3 5.5-5.5" stroke="#052e27" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-            <rect x="168" y="41" width="74" height="10" rx="5" fill="#fff" opacity=".88"/>
-            <circle cx="152" cy="76" r="9" fill="#34d399" class="d-pulse d-d1"/><path d="m148 76 3 3 5.5-5.5" stroke="#052e27" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-            <rect x="168" y="71" width="58" height="10" rx="5" fill="#fff" opacity=".7"/>
-            <circle cx="152" cy="106" r="9" fill="#ffc21c" class="d-pulse d-d2"/>
-            <rect x="168" y="101" width="68" height="10" rx="5" fill="#fff" opacity=".6"/>
-            <rect x="34" y="136" width="210" height="24" rx="12" fill="rgba(255,255,255,.09)"/>
-            <text x="139" y="152" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="11" font-weight="800" fill="#a7f3d0">CMYK · BLEED · MOCK EXAM</text>
-          </svg>
+          <img class="slide-img" src="./assets/course-level4-16x9.jpg" alt="NSDA GDF Level-4 practice assessment preview" width="960" height="540" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -2919,7 +2684,7 @@ section{padding:80px 0;position:relative}
 
       <div class="live-scene-wrap">
         <div class="live-scene-stage">
-          <img src="./ri-classroom-opt.jpg" alt="RI Creative Agency live online graphic design class cartoon illustration" width="1080" height="608" class="live-scene-img" id="cartoonHeroImg" loading="lazy" decoding="async">
+          <img src="./assets/live-classroom-16x9.jpg" alt="RI Creative Agency live online graphic design class cartoon illustration" width="1080" height="608" class="live-scene-img" id="cartoonHeroImg" loading="lazy" decoding="async">
           <!-- Real-time 60fps Animated Overlays -->
           <span class="lc-bulb-aura" aria-hidden="true"></span>
           <span class="lc-spark lc-sp1" aria-hidden="true">✦</span>
@@ -3144,7 +2909,7 @@ section{padding:80px 0;position:relative}
         <div class="mentor-halo" aria-hidden="true"></div>
         <div class="mentor-photo-wrap">
           <img
-            src="./founder-portrait-opt.jpg"
+            src="./assets/founder-studio.jpg"
             alt="Rafiqul Islam — Founder & Lead Design Mentor at RI Creative Agency"
             width="220"
             height="220"
@@ -4515,145 +4280,9 @@ section{padding:80px 0;position:relative}
 
   /* ---------- COURSE ARTWORK (AGENCY-GRADE ANIMATED SVGs) ---------- */
   const COURSE_ART = {
-    "adobe-photoshop": `
-      <svg viewBox="0 0 480 300" role="img" aria-label="Adobe Photoshop workspace illustration">
-        <defs>
-          <linearGradient id="caPsBg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#05162f"/><stop offset="52%" stop-color="#0c3a75"/><stop offset="100%" stop-color="#026aa2"/>
-          </linearGradient>
-          <pattern id="caPsChk" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="rgba(255,255,255,.05)"/><rect width="6" height="6" fill="rgba(255,255,255,.10)"/><rect x="6" y="6" width="6" height="6" fill="rgba(255,255,255,.10)"/></pattern>
-        </defs>
-        <rect width="480" height="300" fill="url(#caPsBg)"/>
-        <circle cx="400" cy="64" r="102" fill="#38bdf8" opacity=".18" class="d-breathe"/>
-        <circle cx="72" cy="264" r="88" fill="#ffc21c" opacity=".12"/>
-        <!-- Mini Photoshop App Window -->
-        <rect x="40" y="54" width="400" height="202" rx="14" fill="#071933" stroke="rgba(125,211,252,.38)" stroke-width="1.5"/>
-        <path d="M40 68 Q40 54 54 54 H426 Q440 54 440 68 V78 H40 Z" fill="#0f2952"/>
-        <circle cx="56" cy="66" r="3.5" fill="#ff5f57"/><circle cx="67" cy="66" r="3.5" fill="#febc2e"/><circle cx="78" cy="66" r="3.5" fill="#28c840"/>
-        <text x="240" y="69" text-anchor="middle" fill="#93c5fd" font-family="Manrope,sans-serif" font-size="8.5" font-weight="700">HairMask_Retouch_4K.psd · 125%</text>
-        <!-- Left Toolbar Strip -->
-        <rect x="48" y="86" width="24" height="162" rx="6" fill="rgba(255,255,255,.06)"/>
-        <rect x="53" y="94" width="14" height="14" rx="4" fill="#31a8ff"/>
-        <rect x="53" y="114" width="14" height="14" rx="4" fill="rgba(255,255,255,.16)"/>
-        <rect x="53" y="134" width="14" height="14" rx="4" fill="rgba(255,255,255,.12)"/>
-        <rect x="53" y="154" width="14" height="14" rx="4" fill="rgba(255,255,255,.12)"/>
-        <rect x="53" y="174" width="14" height="14" rx="4" fill="rgba(255,255,255,.12)"/>
-        <circle cx="60" cy="230" r="5" fill="#fff"/><circle cx="60" cy="238" r="5" fill="#2563eb"/>
-        <!-- Main Canvas with Split Checkerboard Mask -->
-        <rect x="82" y="86" width="212" height="162" rx="10" fill="url(#caPsChk)" stroke="rgba(49,168,255,.45)" stroke-dasharray="5 4" class="d-dash"/>
-        <rect x="188" y="87" width="105" height="160" rx="8" fill="#0d4282" opacity=".68"/>
-        <g class="d-bob-sm">
-          <path d="M134 246 C136 202, 240 202, 242 246 Z" fill="#1e40af"/>
-          <rect x="176" y="176" width="24" height="30" rx="9" fill="#e6b084"/>
-          <ellipse cx="188" cy="146" rx="28" ry="34" fill="#fbd7b5"/>
-          <path d="M156 146 C152 104, 212 92, 222 142 C214 122, 198 114, 180 120 C166 125, 162 135, 156 146 Z" fill="#0a1930"/>
-          <path d="M154 142 C142 156, 142 180, 154 192 M222 142 C234 156, 232 180, 220 192" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity=".88"/>
-        </g>
-        <!-- Moving Mask Scan Line -->
-        <g class="d-scan-xsm">
-          <line x1="188" y1="88" x2="188" y2="246" stroke="#ffc21c" stroke-width="2"/>
-          <circle cx="188" cy="166" r="7" fill="#ffc21c" stroke="#071933" stroke-width="1.8"/>
-        </g>
-        <!-- Right Layers & RGB Curves Stack -->
-        <rect x="304" y="86" width="128" height="82" rx="10" fill="#061428" stroke="rgba(125,211,252,.28)"/>
-        <text x="316" y="102" fill="#7dd3fc" font-family="Manrope,sans-serif" font-size="8.5" font-weight="800">CURVES · RGB</text>
-        <path d="M316 156 C344 148, 368 114, 420 106" fill="none" stroke="#31a8ff" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M316 156 C344 148, 368 114, 420 106" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="10 18" class="d-dash"/>
-        <circle cx="370" cy="128" r="4" fill="#ffc21c" class="d-pulse d-d1"/>
-        <!-- Layers -->
-        <rect x="304" y="176" width="128" height="22" rx="6" fill="rgba(49,168,255,.24)" stroke="#31a8ff" stroke-width="1"/>
-        <circle cx="316" cy="187" r="3.5" fill="#ffc21c" class="d-pulse"/><text x="326" y="190" fill="#fff" font-family="Manrope,sans-serif" font-size="9" font-weight="700">Hair Mask</text>
-        <rect x="304" y="203" width="128" height="20" rx="6" fill="rgba(255,255,255,.08)"/>
-        <circle cx="316" cy="213" r="3" fill="#4ade80"/><text x="326" y="216" fill="#cbd5e1" font-family="Manrope,sans-serif" font-size="8.5" font-weight="600">Skin Retouch</text>
-        <rect x="304" y="228" width="128" height="20" rx="6" fill="rgba(255,255,255,.05)"/>
-        <circle cx="316" cy="238" r="3" fill="#94a3b8"/><text x="326" y="241" fill="#94a3b8" font-family="Manrope,sans-serif" font-size="8.5" font-weight="600">Background</text>
-      </svg>`,
-    "adobe-illustrator": `
-      <svg viewBox="0 0 480 300" role="img" aria-label="Adobe Illustrator vector workspace illustration">
-        <defs>
-          <linearGradient id="caAiBg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#0d1834"/><stop offset="56%" stop-color="#1b2a59"/><stop offset="100%" stop-color="#3c1f35"/>
-          </linearGradient>
-          <pattern id="caAiGrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/></pattern>
-        </defs>
-        <rect width="480" height="300" fill="url(#caAiBg)"/>
-        <rect width="480" height="300" fill="url(#caAiGrid)"/>
-        <circle cx="110" cy="70" r="95" fill="#ff9a00" opacity=".20" class="d-breathe"/>
-        <circle cx="395" cy="245" r="92" fill="#2563eb" opacity=".24"/>
-        <!-- Vector Artboard Window -->
-        <rect x="44" y="54" width="392" height="202" rx="14" fill="rgba(7,16,38,.78)" stroke="rgba(255,154,0,.48)" stroke-width="1.5"/>
-        <path d="M44 68 Q44 54 58 54 H422 Q436 54 436 68 V78 H44 Z" fill="rgba(255,154,0,.14)"/>
-        <text x="240" y="69" text-anchor="middle" fill="#fde68a" font-family="Manrope,sans-serif" font-size="8.5" font-weight="700">Brand_Mark_Master.ai · OUTLINE MODE</text>
-        <!-- Golden Ratio Construction Rings -->
-        <circle cx="195" cy="164" r="56" fill="none" stroke="rgba(255,255,255,.26)" stroke-dasharray="4 4" class="d-spin"/>
-        <circle cx="285" cy="164" r="56" fill="none" stroke="rgba(56,189,248,.34)" stroke-dasharray="4 4" class="d-spin-rev"/>
-        <line x1="88" y1="164" x2="392" y2="164" stroke="rgba(255,255,255,.1)" stroke-dasharray="3 4"/>
-        <!-- Precision Bezier Logo Wave -->
-        <path d="M98 206 C158 84, 322 244, 382 122" fill="none" stroke="#ffc21c" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M98 206 C158 84, 322 244, 382 122" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="14 26" class="d-dash"/>
-        <!-- Handle Lines & Nodes -->
-        <line x1="164" y1="112" x2="316" y2="216" stroke="#ff9a00" stroke-width="1.6" stroke-dasharray="4 3" class="d-dash"/>
-        <circle cx="164" cy="112" r="5" fill="#ff9a00" class="d-pulse"/>
-        <circle cx="316" cy="216" r="5" fill="#ff9a00" class="d-pulse d-d1"/>
-        <rect x="92" y="200" width="12" height="12" rx="2" fill="#0d1834" stroke="#ffc21c" stroke-width="2.5"/>
-        <rect x="234" y="158" width="12" height="12" rx="2" fill="#fff" stroke="#e53333" stroke-width="2.5" class="d-pulse d-d2"/>
-        <rect x="376" y="116" width="12" height="12" rx="2" fill="#0d1834" stroke="#ffc21c" stroke-width="2.5"/>
-        <!-- Floating Golden Pen Nib -->
-        <g class="d-bob-sm">
-          <g transform="translate(240,164) rotate(-26)">
-            <path d="M0 0 L10 22 L5 29 L-5 29 L-10 22 Z" fill="#ffc21c" stroke="#0d1834" stroke-width="1.6"/>
-            <line x1="0" y1="2" x2="0" y2="17" stroke="#0d1834" stroke-width="1.5"/>
-            <circle cx="0" cy="19" r="2.2" fill="#0d1834"/>
-          </g>
-        </g>
-        <!-- Bottom Swatch Strip -->
-        <rect x="64" y="226" width="160" height="18" rx="9" fill="rgba(255,255,255,.08)"/>
-        <circle cx="80" cy="235" r="5" fill="#2563eb"/><circle cx="96" cy="235" r="5" fill="#e53333"/><circle cx="112" cy="235" r="5" fill="#ff9a00"/><circle cx="128" cy="235" r="5" fill="#ffc21c"/>
-        <text x="180" y="238" text-anchor="middle" fill="#e2e8f0" font-family="Manrope,sans-serif" font-size="8" font-weight="800">SWATCHES</text>
-        <rect x="306" y="226" width="110" height="18" rx="9" fill="rgba(255,154,0,.22)"/>
-        <text x="361" y="238" text-anchor="middle" fill="#fde68a" font-family="Manrope,sans-serif" font-size="8" font-weight="800">∞ SCALABLE SVG</text>
-      </svg>`,
-    "nsda-gdf-level-4": `
-      <svg viewBox="0 0 480 300" role="img" aria-label="NSDA Level-4 publication and assessment illustration">
-        <defs>
-          <linearGradient id="caL4Bg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#03221f"/><stop offset="56%" stop-color="#084c43"/><stop offset="100%" stop-color="#0d6e5f"/>
-          </linearGradient>
-        </defs>
-        <rect width="480" height="300" fill="url(#caL4Bg)"/>
-        <circle cx="385" cy="68" r="98" fill="#34d399" opacity=".20" class="d-breathe"/>
-        <circle cx="84" cy="245" r="90" fill="#ffc21c" opacity=".14"/>
-        <!-- Print Crop Marks -->
-        <path d="M46 66 H58 M58 54 V66 M422 66 H434 M422 54 V66 M46 246 H58 M58 246 V258 M422 246 H434 M422 246 V258" stroke="#ffc21c" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
-        <!-- Layered Editorial Spread Mockup -->
-        <g class="d-bob-sm">
-          <g transform="rotate(-3 162 158)">
-            <rect x="68" y="68" width="188" height="176" rx="12" fill="#f8fafc"/>
-            <rect x="68" y="68" width="188" height="30" rx="12" fill="#0e203a"/>
-            <rect x="68" y="84" width="188" height="14" fill="#0e203a"/>
-            <text x="84" y="87" fill="#ffc21c" font-family="Bricolage Grotesque,sans-serif" font-size="9" font-weight="800">PUBLICATION BRIEF</text>
-            <rect x="82" y="108" width="160" height="60" rx="8" fill="#d1fae5"/>
-            <circle cx="132" cy="134" r="18" fill="#0f766e" opacity=".75"/>
-            <path d="M82 158 L116 126 L152 152 L192 118 L242 154 V168 H82 Z" fill="#065f46" opacity=".68"/>
-            <rect x="82" y="178" width="76" height="8" rx="4" fill="#0e203a"/>
-            <rect x="82" y="192" width="152" height="5.5" rx="2.5" fill="#94a3b8"/>
-            <rect x="82" y="203" width="128" height="5.5" rx="2.5" fill="#cbd5e1"/>
-            <rect x="82" y="218" width="52" height="14" rx="7" fill="#0f766e"/>
-            <text x="108" y="228" text-anchor="middle" fill="#fff" font-family="Manrope,sans-serif" font-size="7" font-weight="800">CMYK 300</text>
-          </g>
-        </g>
-        <!-- Frosted Assessment Checklist Panel -->
-        <rect x="274" y="78" width="152" height="162" rx="14" fill="rgba(5,36,32,.90)" stroke="#34d399" stroke-width="1.6"/>
-        <text x="290" y="99" fill="#a7f3d0" font-family="Manrope,sans-serif" font-size="8.5" font-weight="800" letter-spacing=".06em">EXAM CHECKLIST</text>
-        <circle cx="298" cy="120" r="8.5" fill="#34d399" class="d-pulse"/><path d="m294.5 120 2.5 2.5 5-5" stroke="#052e27" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <text x="314" y="123" fill="#fff" font-family="Manrope,sans-serif" font-size="9.5" font-weight="700">Bleed &amp; Trim</text>
-        <circle cx="298" cy="148" r="8.5" fill="#34d399" class="d-pulse d-d1"/><path d="m294.5 148 2.5 2.5 5-5" stroke="#052e27" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <text x="314" y="151" fill="#fff" font-family="Manrope,sans-serif" font-size="9.5" font-weight="700">CMYK Profile</text>
-        <circle cx="298" cy="176" r="8.5" fill="#ffc21c" class="d-pulse d-d2"/><path d="m294.5 176 2.5 2.5 5-5" stroke="#052e27" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <text x="314" y="179" fill="#fff" font-family="Manrope,sans-serif" font-size="9.5" font-weight="700">Mockup Pack</text>
-        <rect x="290" y="198" width="120" height="28" rx="9" fill="#ffc21c"/>
-        <text x="350" y="216" text-anchor="middle" fill="#052e27" font-family="Bricolage Grotesque,sans-serif" font-size="10.5" font-weight="800">★ LEVEL-4 FREE</text>
-      </svg>`
+    "adobe-photoshop": `<img src="./assets/course-photoshop-16x9.jpg" alt="Adobe Photoshop portrait retouching workspace" width="960" height="540" loading="lazy" decoding="async">`,
+    "adobe-illustrator": `<img src="./assets/course-illustrator-16x9.jpg" alt="Adobe Illustrator vector logo design workspace" width="960" height="540" loading="lazy" decoding="async">`,
+    "nsda-gdf-level-4": `<img src="./assets/course-level4-16x9.jpg" alt="NSDA GDF Level-4 practice assessment preview" width="960" height="540" loading="lazy" decoding="async">`
   };
 
   /* ---------- COURSE CATALOG (27 lessons preserved) ---------- */
@@ -4957,6 +4586,13 @@ section{padding:80px 0;position:relative}
   }
 
   /* ---------- RENDER 5-COURSE ADMISSION GRID & bKash COPY ---------- */
+  const ADM_IMG = {
+    "office-application": "./assets/adm-office-16x9.jpg",
+    "basic-graphic-design": "./assets/course-photoshop-16x9.jpg",
+    "advanced-graphic-design": "./assets/course-illustrator-16x9.jpg",
+    "gdf-level-3": "./assets/adm-level3-16x9.jpg",
+    "gdf-level-4": "./assets/course-level4-16x9.jpg"
+  };
   const admGrid = $("admissionGrid");
   if (admGrid) {
     admGrid.innerHTML = ADMISSION_COURSES.map(c => {
@@ -4965,8 +4601,12 @@ section{padding:80px 0;position:relative}
       const feeEn = isFree ? "FREE" : formatBDT(c.fee, "en");
       const subFeeBn = isFree ? "NSDA Level-3 সম্পন্নকারীদের" : "এককালীন ফি · bKash/Nagad";
       const subFeeEn = isFree ? "For NSDA L-3 graduates" : "One-time · bKash/Nagad";
+      const thumb = ADM_IMG[c.id]
+        ? `<div class="adm-thumb"><img src="${ADM_IMG[c.id]}" alt="${esc(c.titleEn)}" width="960" height="540"></div>`
+        : "";
       return `
         <article class="adm-card reveal ${isFree ? "is-free" : ""} ${c.popular ? "is-popular" : ""}" data-adm-card="${esc(c.id)}">
+          ${thumb}
           <div class="adm-top">
             <span class="adm-code ${esc(c.chipClass)}">${esc(c.code)}</span>
             <span class="adm-ribbon">${t(c.ribbonBn, c.ribbonEn)}</span>
@@ -5042,10 +4682,12 @@ section{padding:80px 0;position:relative}
     <article class="card reveal" data-course-card="${esc(c.slug)}">
       <div class="thumb">
         ${COURSE_ART[c.slug] || ""}
-        <span class="course-chip ${esc(c.chipClass)}">${esc(c.code)}</span>
-        <span class="tag-free">${t("L-4 ফ্রি · L-3", "L-4 FREE · L-3")}</span>
       </div>
       <div class="card-body">
+        <div class="card-badge-row">
+          <span class="course-chip ${esc(c.chipClass)}">${esc(c.code)}</span>
+          <span class="tag-free">${t("L-4 ফ্রি · L-3", "L-4 FREE · L-3")}</span>
+        </div>
         <div class="card-title-row">
           <div>
             <h3>${esc(c.title)}</h3>
@@ -5080,10 +4722,16 @@ section{padding:80px 0;position:relative}
     </article>
   `).join("");
 
+  const PROJ_MEDIA = {
+    0: "./assets/proj-retouch-16x9.jpg",
+    1: "./assets/proj-branding-16x9.jpg",
+    2: "./assets/proj-social-16x9.jpg",
+    3: "./assets/proj-print-16x9.jpg"
+  };
   $("projectGrid").innerHTML = PROJECTS.map((p, idx) => `
     <article class="proj-card reveal" tabindex="0" role="button" data-proj-idx="${idx}" aria-label="${esc(p.titleEn)}">
       <div class="proj-art">
-        ${p.svg}
+        ${PROJ_MEDIA[idx] ? `<img src="${PROJ_MEDIA[idx]}" alt="${esc(p.titleEn)}" width="960" height="540" loading="lazy" decoding="async">` : p.svg}
         <span class="proj-tag">${esc(p.tag)}</span>
       </div>
       <div class="proj-body">
@@ -5116,7 +4764,7 @@ section{padding:80px 0;position:relative}
     $("projModalSub").innerHTML = t(p.descBn, p.descEn);
     const delivs = PROJ_DELIV[idx] || [];
     $("projModalBody").innerHTML = `
-      <div class="proj-preview-art">${p.svg}</div>
+      <div class="proj-preview-art">${PROJ_MEDIA[idx] ? `<img src="${PROJ_MEDIA[idx]}" alt="${esc(p.titleEn)}" width="960" height="540">` : p.svg}</div>
       <div class="lesson-box">
         <h4>${t("এই প্রজেক্টের ডেলিভারেবলস", "What you will deliver")}</h4>
         <ul class="lesson-topics">
@@ -5349,12 +4997,36 @@ section{padding:80px 0;position:relative}
       const b = btn.dataset.b;
       studioWindow.style.setProperty("--art-a", a);
       studioWindow.style.setProperty("--art-b", b);
-      $("artCircle").setAttribute("fill", a);
-      $("artHalo").setAttribute("fill", b);
-      $("artChip").setAttribute("fill", b);
-      $("artBezier").setAttribute("stroke", b);
+      if ($("artCircle")) $("artCircle").setAttribute("fill", a);
+      if ($("artHalo")) $("artHalo").setAttribute("fill", b);
+      if ($("artChip")) $("artChip").setAttribute("fill", b);
+      if ($("artBezier")) $("artBezier").setAttribute("stroke", b);
     });
   });
+
+  // Tactile 3D mouse-tilt on hero studio card (desktop pointer devices only, rAF-throttled)
+  if (studioWindow && window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+    let tiltRaf = false;
+    let tRx = 0, tRy = 0;
+    const applyTilt = () => {
+      studioWindow.style.transform = `rotateX(${tRx.toFixed(2)}deg) rotateY(${tRy.toFixed(2)}deg)`;
+      tiltRaf = false;
+    };
+    studioWindow.addEventListener("pointermove", e => {
+      const r = studioWindow.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      tRy = px * 7;
+      tRx = -py * 6;
+      if (!tiltRaf) { tiltRaf = true; requestAnimationFrame(applyTilt); }
+    }, { passive: true });
+    studioWindow.addEventListener("pointerleave", () => {
+      tRx = 0; tRy = 0;
+      studioWindow.style.transition = "transform .45s cubic-bezier(.22,.61,.36,1), border-color .35s, box-shadow .35s";
+      applyTilt();
+      setTimeout(() => { studioWindow.style.transition = ""; }, 460);
+    });
+  }
 
   /* ---------- HEADER SCROLL, PROGRESS BAR & SCROLLSPY ---------- */
   const header = $("siteHeader");
@@ -6012,7 +5684,7 @@ section{padding:80px 0;position:relative}
       dashNotice.className = "dash-notice ok";
       dashNotice.innerHTML = `
         <div class="dash-live-media">
-          <img src="./ri-classroom-opt.jpg" alt="RI Creative Agency live online class preview" width="1080" height="608" loading="lazy" decoding="async">
+          <img src="./assets/live-classroom-16x9.jpg" alt="RI Creative Agency live online class preview" width="1080" height="608" loading="lazy" decoding="async">
           <span class="dash-live-pill"><i></i>${t("লাইভ ক্লাস", "LIVE CLASS")}</span>
           <span class="dash-live-tag">Ps · Ai · L4</span>
         </div>
